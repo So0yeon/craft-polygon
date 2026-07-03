@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { problemPack } from './current-pack/problemPack.js';
 
 /* ════════════════════════════════════════════════════════════════
-   MATH CRAFT — 직육면체의 겉넓이와 부피
+  MATH CRAFT — 다각형의 둘레와 넓이
    ────────────────────────────────────────────────────────────────
    1. constants        : 블록 카탈로그 / 난이도 / 칭호
    2. problem utils    : 공통 헬퍼 (ri, pick)
@@ -25,11 +25,11 @@ const WORLD_H = 14;        // 최대 높이
 const FILL_LIMIT = 150;    // 한 번에 채우기 최대 블록 수
 
 const TITLES = [
-  { level: 1,  name: "부피 새싹",      emoji: "🌱" },
-  { level: 3,  name: "부피 견습생",    emoji: "🍃" },
-  { level: 5,  name: "부피 장인",      emoji: "📐" },
-  { level: 8,  name: "공간 설계자",    emoji: "🏠" },
-  { level: 12, name: "입체도형 마스터", emoji: "👑" },
+  { level: 1,  name: "둘레 새싹",      emoji: "🌱" },
+  { level: 3,  name: "둘레 견습생",    emoji: "🍃" },
+  { level: 5,  name: "둘레 장인",      emoji: "📐" },
+  { level: 8,  name: "도형 설계자",    emoji: "🏠" },
+  { level: 12, name: "평면도형 마스터", emoji: "👑" },
 ];
 const xpForLevel = (lv) => 40 + (lv - 1) * 30;
 const titleForLevel = (lv) => {
@@ -344,8 +344,8 @@ const ACHIEVEMENTS = [
   { id: "solve_100", name: "백문백답", desc: "문제 100개를 풀었어요", emoji: "💯", check: (s) => s.player.solved >= 100 },
   { id: "place_500", name: "건설왕", desc: "블록 500개를 설치했어요", emoji: "🏗️", check: (s) => s.world.placedTotal >= 500 },
   { id: "coins_1000", name: "황금 건축가", desc: "코인 1000개를 모았어요", emoji: "💰", check: (s) => s.player.totalEarned >= 1000 },
-  { id: "architect", name: "공간 설계자", desc: "레벨 8에 도달했어요", emoji: "📐", check: (s) => s.player.level >= 8 },
-  { id: "master", name: "입체도형 마스터", desc: "레벨 12에 도달했어요", emoji: "👑", check: (s) => s.player.level >= 12 },
+  { id: "architect", name: "도형 설계자", desc: "레벨 8에 도달했어요", emoji: "📐", check: (s) => s.player.level >= 8 },
+  { id: "master", name: "평면도형 마스터", desc: "레벨 12에 도달했어요", emoji: "👑", check: (s) => s.player.level >= 12 },
 ];
 const ACH_REWARD = 20;
 
@@ -1278,10 +1278,23 @@ function Cloud2D({ top, scale, dur, delay }) {
   );
 }
 
-function Balloon2D({ left, top, num, den, color, delay }) {
+function PolygonShape({ sides, color, size = 58 }) {
+  const cx = size / 2, cy = size / 2, r = size / 2 - 3;
+  const pts = Array.from({ length: sides }, (_, i) => {
+    const a = (i / sides) * Math.PI * 2 - Math.PI / 2;
+    return `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`;
+  }).join(' ');
+  return (
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+      <polygon points={pts} fill={color} stroke="#5B4636" strokeWidth="2" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Balloon2D({ left, top, sides, color, delay }) {
   return (
     <div className="absolute" style={{ left, top, animation: `bob 5s ease-in-out ${delay}s infinite` }}>
-      <FractionPie num={num} den={den} color={color} size={58} />
+      <PolygonShape sides={sides} color={color} size={58} />
       <div style={{ width: 2, height: 46, background: "#5B4636", opacity: 0.4, margin: "0 auto" }} />
     </div>
   );
@@ -1295,9 +1308,9 @@ function MenuScene() {
       <Cloud2D top="10%" scale={1.1} dur={75} delay={-20} />
       <Cloud2D top="22%" scale={0.7} dur={95} delay={-60} />
       <Cloud2D top="5%" scale={0.5} dur={110} delay={-35} />
-      <Balloon2D left="8%" top="30%" num={1} den={4} color="#FF9B7B" delay={0} />
-      <Balloon2D left="84%" top="38%" num={2} den={3} color="#7FC4E8" delay={1.4} />
-      <Balloon2D left="16%" top="58%" num={3} den={5} color="#C9A6E0" delay={0.7} />
+      <Balloon2D left="8%" top="30%" sides={3} color="#FF9B7B" delay={0} />
+      <Balloon2D left="84%" top="38%" sides={4} color="#7FC4E8" delay={1.4} />
+      <Balloon2D left="16%" top="58%" sides={6} color="#C9A6E0" delay={0.7} />
       <div className="absolute rounded-t-full" style={{ width: "90%", height: "46%", left: "-25%", bottom: "-22%", background: "#A8D672" }} />
       <div className="absolute rounded-t-full" style={{ width: "95%", height: "40%", right: "-30%", bottom: "-20%", background: "#8FCB6B" }} />
       <div className="absolute" style={{ width: "100%", height: "9%", bottom: 0, background: "#7CBA58" }} />
