@@ -50,6 +50,7 @@ const WRONG_PENALTY = 2;
 
 // kind: cube(정육면체) | slab(낮은 블록) | roof(지붕 프리즘) | deco(장식 모델)
 const BLOCKS = {
+  // ── 지형 ──
   grass:      { name: "잔디",          color: "#7FBF5C", cat: "지형", price: 1, kind: "cube" },
   dirt:       { name: "흙",            color: "#A9764C", cat: "지형", price: 1, kind: "cube" },
   sand:       { name: "모래",          color: "#EFDCA0", cat: "지형", price: 2, kind: "cube" },
@@ -58,6 +59,19 @@ const BLOCKS = {
   snow:       { name: "눈",            color: "#F4F8FB", cat: "지형", price: 3, kind: "cube" },
   mud:        { name: "진흙",          color: "#8B6B45", cat: "지형", price: 2, kind: "cube" },
   leafblock:  { name: "풀숲 블록",     color: "#6FAE52", cat: "지형", price: 3, kind: "cube" },
+  clay:       { name: "점토",          color: "#C9896B", cat: "지형", price: 2, kind: "cube" },
+  moss:       { name: "이끼",          color: "#6B9B4A", cat: "지형", price: 2, kind: "cube" },
+  ash:        { name: "재",            color: "#8B8580", cat: "지형", price: 2, kind: "cube" },
+  cobble:     { name: "조약돌",        color: "#ADA89E", cat: "지형", price: 2, kind: "cube" },
+  laterite:   { name: "붉은 흙",       color: "#B5603C", cat: "지형", price: 2, kind: "cube" },
+  chalk:      { name: "백악",          color: "#EDEAE0", cat: "지형", price: 3, kind: "cube" },
+  basalt:     { name: "현무암",        color: "#4A4A52", cat: "지형", price: 3, kind: "cube" },
+  granite:    { name: "화강암",        color: "#C79A8A", cat: "지형", price: 3, kind: "cube" },
+  permafrost: { name: "동토",          color: "#C7DDE8", cat: "지형", price: 3, kind: "cube" },
+  coral_sand: { name: "산호 모래",     color: "#F5C9B0", cat: "지형", price: 3, kind: "cube" },
+  marble:     { name: "대리석",        color: "#E9E5DC", cat: "지형", price: 4, kind: "cube" },
+  volcanic:   { name: "용암암",        color: "#5C3A2E", cat: "지형", price: 4, kind: "cube" },
+  // ── 자재 ──
   oak:        { name: "참나무 판자",   color: "#C99A5B", cat: "자재", price: 4, kind: "cube" },
   birch:      { name: "자작나무 판자", color: "#E8D9B5", cat: "자재", price: 4, kind: "cube" },
   darkwood:   { name: "짙은 원목",     color: "#7A5230", cat: "자재", price: 5, kind: "cube" },
@@ -68,22 +82,63 @@ const BLOCKS = {
   wall_peach: { name: "복숭아 벽",     color: "#F7C8B0", cat: "자재", price: 6, kind: "cube" },
   wall_sky:   { name: "하늘 벽",       color: "#AFD8F0", cat: "자재", price: 6, kind: "cube" },
   log:        { name: "통나무",        color: "#9B6B3F", cat: "자재", price: 4, kind: "cube" },
+  cedar:      { name: "삼나무 판자",   color: "#D9B37C", cat: "자재", price: 4, kind: "cube" },
+  bamboo:     { name: "대나무 판자",   color: "#C7D98A", cat: "자재", price: 4, kind: "cube" },
+  mahogany:   { name: "마호가니 판자", color: "#8B4A32", cat: "자재", price: 5, kind: "cube" },
+  concrete:   { name: "콘크리트",      color: "#B8B8B8", cat: "자재", price: 5, kind: "cube" },
+  terracotta: { name: "테라코타",      color: "#C1653D", cat: "자재", price: 5, kind: "cube" },
+  brick_yellow:{ name: "노란 벽돌",    color: "#E0C05B", cat: "자재", price: 5, kind: "cube" },
+  wall_lavender:{ name: "라벤더 벽",   color: "#C9B6E8", cat: "자재", price: 6, kind: "cube" },
+  wall_coral: { name: "코랄 벽",       color: "#F2AA96", cat: "자재", price: 6, kind: "cube" },
+  wall_charcoal:{ name: "차콜 벽",     color: "#4A4A4E", cat: "자재", price: 6, kind: "cube" },
+  copper:     { name: "구리 판",       color: "#C1875A", cat: "자재", price: 7, kind: "cube" },
+  quartz:     { name: "석영 블록",     color: "#F2F0EA", cat: "자재", price: 8, kind: "cube" },
+  iron_block: { name: "철 블록",       color: "#D7D9DC", cat: "자재", price: 9, kind: "cube" },
+  obsidian:   { name: "흑요석",        color: "#2A2438", cat: "자재", price: 10, kind: "cube" },
+  gold_block: { name: "금 블록",       color: "#F0D060", cat: "자재", price: 12, kind: "cube" },
+  // ── 지붕·창 ──
   roof_red:   { name: "빨간 지붕",     color: "#D95B4A", cat: "지붕·창", price: 8,  kind: "roof" },
   roof_blue:  { name: "파란 지붕",     color: "#5B84C4", cat: "지붕·창", price: 8,  kind: "roof" },
   roof_straw: { name: "초가 지붕",     color: "#D9B45B", cat: "지붕·창", price: 8,  kind: "roof" },
+  roof_green: { name: "초록 지붕",     color: "#5B9B5E", cat: "지붕·창", price: 8,  kind: "roof" },
+  roof_purple:{ name: "보라 지붕",     color: "#8C6FC4", cat: "지붕·창", price: 9,  kind: "roof" },
+  roof_black: { name: "검은 지붕",     color: "#3A3A40", cat: "지붕·창", price: 9,  kind: "roof" },
+  roof_gold:  { name: "황금 지붕",     color: "#E0B23D", cat: "지붕·창", price: 12, kind: "roof" },
   glass:      { name: "유리",          color: "#CDEBF5", cat: "지붕·창", price: 10, kind: "cube", glassy: true },
   stained:    { name: "스테인드글라스", color: "#C9A6E0", cat: "지붕·창", price: 15, kind: "cube", glassy: true },
+  tinted_glass:{ name: "틴트 유리",    color: "#7A8A9A", cat: "지붕·창", price: 11, kind: "cube", glassy: true },
+  frosted_glass:{ name: "서리 유리",   color: "#DCE8EC", cat: "지붕·창", price: 11, kind: "cube", glassy: true },
   fence:      { name: "울타리",        color: "#B98B55", cat: "지붕·창", price: 6,  kind: "deco" },
+  gate:       { name: "대문",          color: "#8A6238", cat: "지붕·창", price: 14, kind: "deco", deco: true, bonus: 5 },
+  trellis:    { name: "트렐리스",      color: "#B98B55", cat: "지붕·창", price: 16, kind: "deco", deco: true, bonus: 6 },
+  // ── 길·조명 ──
   path_stone: { name: "돌길",          color: "#C2BBAE", cat: "길·조명", price: 3, kind: "slab" },
   path_brick: { name: "벽돌길",        color: "#D49679", cat: "길·조명", price: 3, kind: "slab" },
   deck:       { name: "나무 데크",     color: "#D2A86E", cat: "길·조명", price: 4, kind: "slab" },
+  path_sand:  { name: "모래길",        color: "#EFDCA0", cat: "길·조명", price: 3, kind: "slab" },
+  path_gravel:{ name: "자갈길",        color: "#B5B0A8", cat: "길·조명", price: 3, kind: "slab" },
+  path_dark:  { name: "어두운 길",     color: "#6B6B70", cat: "길·조명", price: 4, kind: "slab" },
+  bridge_wood:{ name: "나무 다리",     color: "#C99A5B", cat: "길·조명", price: 5, kind: "slab" },
   lamp:       { name: "가로등",        color: "#FFE9A8", cat: "길·조명", price: 25, kind: "deco", deco: true, bonus: 8,  light: true },
   lantern:    { name: "랜턴",          color: "#FFD66B", cat: "길·조명", price: 15, kind: "deco", deco: true, bonus: 5,  light: true },
+  torch:      { name: "횃불",          color: "#FFA23D", cat: "길·조명", price: 8,  kind: "deco", deco: true, bonus: 3,  light: true },
+  candle:     { name: "초",            color: "#FFD66B", cat: "길·조명", price: 6,  kind: "deco", deco: true, bonus: 2,  light: true },
+  // ── 자연 ──
   flower:     { name: "꽃",            color: "#F38BA0", cat: "자연", price: 5,  kind: "deco", deco: true, bonus: 2 },
   tulip:      { name: "튤립",          color: "#F2B33D", cat: "자연", price: 5,  kind: "deco", deco: true, bonus: 2 },
   tree_s:     { name: "작은 나무",     color: "#5FA653", cat: "자연", price: 12, kind: "deco", deco: true, bonus: 4 },
   tree_l:     { name: "큰 나무",       color: "#3F8C46", cat: "자연", price: 20, kind: "deco", deco: true, bonus: 6 },
   bush:       { name: "덤불",          color: "#79B85F", cat: "자연", price: 6,  kind: "deco", deco: true, bonus: 2 },
+  sunflower:  { name: "해바라기",      color: "#F2C33D", cat: "자연", price: 6,  kind: "deco", deco: true, bonus: 2 },
+  rose:       { name: "장미",          color: "#D9455B", cat: "자연", price: 6,  kind: "deco", deco: true, bonus: 2 },
+  cactus:     { name: "선인장",        color: "#4E9C52", cat: "자연", price: 8,  kind: "deco", deco: true, bonus: 3 },
+  mushroom:   { name: "버섯",          color: "#D9455B", cat: "자연", price: 6,  kind: "deco", deco: true, bonus: 2 },
+  boulder:    { name: "바위",          color: "#9A9AA2", cat: "자연", price: 5,  kind: "deco", deco: true, bonus: 2 },
+  vine:       { name: "넝쿨",          color: "#5FA653", cat: "자연", price: 5,  kind: "deco", deco: true, bonus: 2 },
+  tree_pine:  { name: "소나무",        color: "#357A42", cat: "자연", price: 16, kind: "deco", deco: true, bonus: 5 },
+  tree_autumn:{ name: "단풍나무",      color: "#D9823D", cat: "자연", price: 18, kind: "deco", deco: true, bonus: 6 },
+  beehive:    { name: "벌집",          color: "#E8C579", cat: "자연", price: 14, kind: "deco", deco: true, bonus: 5 },
+  // ── 특수 ──
   bench:      { name: "벤치",          color: "#C08A52", cat: "특수", price: 20, kind: "deco", deco: true, bonus: 8 },
   mailbox:    { name: "우체통",        color: "#E2574C", cat: "특수", price: 25, kind: "deco", deco: true, bonus: 8 },
   pond:       { name: "연못",          color: "#7FC4E8", cat: "특수", price: 35, kind: "deco", deco: true, bonus: 12 },
@@ -92,6 +147,14 @@ const BLOCKS = {
   playground: { name: "놀이터",        color: "#F2A33D", cat: "특수", price: 80, kind: "deco", deco: true, bonus: 25 },
   garden:     { name: "텃밭",          color: "#8A6B3F", cat: "특수", price: 28, kind: "deco", deco: true, bonus: 9 },
   flag:       { name: "깃발",          color: "#5BC4A0", cat: "특수", price: 22, kind: "deco", deco: true, bonus: 7 },
+  well:       { name: "우물",          color: "#9A9AA2", cat: "특수", price: 22, kind: "deco", deco: true, bonus: 8 },
+  campfire:   { name: "모닥불",        color: "#FF8E3D", cat: "특수", price: 18, kind: "deco", deco: true, bonus: 7, light: true },
+  market_stall:{ name: "시장 가판대",  color: "#E2574C", cat: "특수", price: 24, kind: "deco", deco: true, bonus: 9 },
+  statue:     { name: "동상",          color: "#B5B9C0", cat: "특수", price: 30, kind: "deco", deco: true, bonus: 11 },
+  windmill:   { name: "풍차",          color: "#F4EFE6", cat: "특수", price: 45, kind: "deco", deco: true, bonus: 16 },
+  gazebo:     { name: "정자",          color: "#D2A86E", cat: "특수", price: 55, kind: "deco", deco: true, bonus: 20 },
+  treehouse:  { name: "트리하우스",    color: "#7A4E2A", cat: "특수", price: 65, kind: "deco", deco: true, bonus: 24 },
+  clocktower: { name: "시계탑",        color: "#C9CDD4", cat: "특수", price: 70, kind: "deco", deco: true, bonus: 26 },
 };
 const SHOP_CATS = ["지형", "자재", "지붕·창", "길·조명", "자연", "특수"];
 
@@ -664,6 +727,178 @@ function buildDeco(id, glowMats, animated) {
       animated.push({ mesh: f, kind: "flag", phase: Math.random() * 6 });
       break;
     }
+    case "gate": {
+      const wood = dM("#8A6238");
+      add(dMesh(box(0.1, 1.3, 0.1), wood, -0.42, 0.65, 0));
+      add(dMesh(box(0.1, 1.3, 0.1), wood, 0.42, 0.65, 0));
+      add(dMesh(box(0.94, 0.08, 0.08), wood, 0, 1.02, 0));
+      add(dMesh(box(0.94, 0.08, 0.08), wood, 0, 0.72, 0));
+      add(dMesh(box(0.08, 0.9, 0.08), wood, 0, 0.68, 0, 0, 0, 0.7));
+      break;
+    }
+    case "trellis": {
+      const wood = dM("#B98B55");
+      add(dMesh(box(0.1, 1.4, 0.1), wood, -0.4, 0.7, 0));
+      add(dMesh(box(0.1, 1.4, 0.1), wood, 0.4, 0.7, 0));
+      for (let i = 0; i <= 4; i++) {
+        const a = (i / 4) * Math.PI;
+        add(dMesh(box(0.24, 0.08, 0.08), wood, Math.cos(a) * 0.4, 1.4 + Math.sin(a) * 0.4, 0, 0, 0, a));
+      }
+      for (let i = 0; i < 5; i++) add(dMesh(sph(0.07, 6), dM("#79B85F"), -0.36 + i * 0.18, 1.1 + Math.sin(i) * 0.25, 0.05));
+      break;
+    }
+    case "torch": {
+      add(dMesh(cyl(0.035, 0.035, 0.75), dM("#8A6238"), 0, 0.37, 0));
+      const flame = dM("#FFA23D", "#FF7B1F");
+      add(dMesh(sph(0.11, 6), flame, 0, 0.8, 0));
+      glowMats.push(flame);
+      break;
+    }
+    case "candle": {
+      add(dMesh(cyl(0.06, 0.06, 0.32), dM("#F4EFE6"), 0, 0.16, 0));
+      const flame = dM("#FFD66B", "#FFB23D");
+      add(dMesh(cone(0.045, 0.09, 6), flame, 0, 0.37, 0));
+      glowMats.push(flame);
+      break;
+    }
+    case "sunflower": {
+      add(dMesh(cyl(0.035, 0.035, 0.7), dM("#5FA653"), 0, 0.35, 0));
+      add(dMesh(sph(0.09), dM("#7A4E2A"), 0, 0.75, 0));
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        add(dMesh(box(0.14, 0.05, 0.07), dM("#F2C33D"), Math.cos(a) * 0.14, 0.75, Math.sin(a) * 0.14, 0, a, 0));
+      }
+      break;
+    }
+    case "rose": {
+      add(dMesh(cyl(0.025, 0.025, 0.5), dM("#3F8C46"), 0, 0.25, 0));
+      add(dMesh(sph(0.11), dM("#D9455B"), 0, 0.56, 0));
+      add(dMesh(sph(0.07), dM("#E2647A"), 0.03, 0.62, 0.03));
+      add(dMesh(box(0.14, 0.03, 0.08), dM("#3F8C46"), 0.09, 0.32, 0, 0, 0, 0.6));
+      break;
+    }
+    case "cactus": {
+      const green = dM("#4E9C52");
+      add(dMesh(cyl(0.16, 0.19, 0.9, 8), green, 0, 0.45, 0));
+      add(dMesh(cyl(0.09, 0.09, 0.34, 6), green, 0.2, 0.55, 0));
+      add(dMesh(cyl(0.09, 0.09, 0.3, 6), green, -0.18, 0.7, 0));
+      break;
+    }
+    case "mushroom": {
+      add(dMesh(cyl(0.07, 0.09, 0.32), dM("#F4EFE6"), 0, 0.16, 0));
+      add(dMesh(sph(0.2, 8), dM("#D9455B"), 0, 0.38, 0));
+      for (let i = 0; i < 4; i++) {
+        const a = (i / 4) * Math.PI * 2;
+        add(dMesh(sph(0.035, 5), dM("#F4EFE6"), Math.cos(a) * 0.12, 0.42, Math.sin(a) * 0.12));
+      }
+      break;
+    }
+    case "boulder": {
+      add(dMesh(sph(0.34, 7), dM("#9A9AA2"), -0.1, 0.28, 0));
+      add(dMesh(sph(0.22, 7), dM("#84848C"), 0.2, 0.18, 0.12));
+      add(dMesh(sph(0.16, 6), dM("#A9A9B0"), 0.05, 0.42, -0.1));
+      break;
+    }
+    case "vine": {
+      const leaf = dM("#5FA653");
+      for (let i = 0; i < 5; i++) add(dMesh(sph(0.08, 6), leaf, (i % 2 ? 0.08 : -0.08), 0.9 - i * 0.18, 0.42));
+      break;
+    }
+    case "tree_pine": {
+      add(dMesh(cyl(0.1, 0.13, 0.6), dM("#7A5230"), 0, 0.3, 0));
+      add(dMesh(cone(0.36, 0.5, 8), dM("#2F6B3A"), 0, 0.85, 0));
+      add(dMesh(cone(0.3, 0.45, 8), dM("#357A42"), 0, 1.18, 0));
+      add(dMesh(cone(0.22, 0.4, 8), dM("#3F8C4A"), 0, 1.48, 0));
+      break;
+    }
+    case "tree_autumn": {
+      add(dMesh(cyl(0.12, 0.16, 0.75), dM("#7A4E2A"), 0, 0.38, 0));
+      add(dMesh(sph(0.42), dM("#D9823D"), -0.1, 1.0, 0.05));
+      add(dMesh(sph(0.34), dM("#E2574C"), 0.16, 0.95, -0.08));
+      add(dMesh(sph(0.28), dM("#F2B33D"), 0.02, 1.22, 0.1));
+      break;
+    }
+    case "beehive": {
+      const hive = dM("#E8C579");
+      const h1 = dMesh(sph(0.24, 8), hive, 0, 0.7, 0); h1.scale.set(1, 1.3, 1); add(h1);
+      const h2 = dMesh(sph(0.19, 8), hive, 0, 0.42, 0); h2.scale.set(1, 1.2, 1); add(h2);
+      add(dMesh(cyl(0.02, 0.02, 0.3), dM("#7A5230"), -0.1, 0.95, 0, 0, 0, Math.PI / 2));
+      break;
+    }
+    case "well": {
+      add(dMesh(cyl(0.42, 0.46, 0.5, 10), dM("#9A9AA2"), 0, 0.25, 0));
+      add(dMesh(cyl(0.36, 0.36, 0.06, 10), dM("#7A7A82"), 0, 0.53, 0));
+      add(dMesh(box(0.06, 0.9, 0.06), dM("#8A6238"), -0.38, 0.95, 0));
+      add(dMesh(box(0.06, 0.9, 0.06), dM("#8A6238"), 0.38, 0.95, 0));
+      add(dMesh(cone(0.5, 0.34, 4), dM("#D95B4A"), 0, 1.55, 0, 0, Math.PI / 4, 0));
+      add(dMesh(box(0.42, 0.06, 0.06), dM("#8A6238"), 0, 1.35, 0));
+      break;
+    }
+    case "campfire": {
+      add(dMesh(box(0.5, 0.08, 0.09), dM("#7A5230"), 0, 0.05, 0, 0, 0, 0.5));
+      add(dMesh(box(0.5, 0.08, 0.09), dM("#7A5230"), 0, 0.05, 0, 0, 0, -0.5));
+      const fire = dM("#FF8E3D", "#FF6B1F");
+      const flame = dMesh(cone(0.14, 0.32, 6), fire, 0, 0.24, 0);
+      add(flame);
+      glowMats.push(fire);
+      animated.push({ mesh: flame, baseY: 0.24, kind: "flicker", phase: Math.random() * 6 });
+      break;
+    }
+    case "market_stall": {
+      add(dMesh(box(0.9, 0.5, 0.4), dM("#B98B55"), 0, 0.25, -0.2));
+      add(dMesh(box(0.06, 0.7, 0.06), dM("#8A6238"), -0.42, 0.35, 0.15));
+      add(dMesh(box(0.06, 0.7, 0.06), dM("#8A6238"), 0.42, 0.35, 0.15));
+      add(dMesh(box(0.95, 0.08, 0.5), dM("#E2574C"), 0, 0.72, -0.05, 0.15, 0, 0));
+      for (let i = -1; i <= 1; i += 2) add(dMesh(box(0.2, 0.06, 0.5), dM("#F4EFE6"), i * 0.32, 0.68, -0.05, 0.15, 0, 0));
+      break;
+    }
+    case "statue": {
+      add(dMesh(box(0.5, 0.2, 0.5), dM("#C9CDD4"), 0, 0.1, 0));
+      add(dMesh(cyl(0.16, 0.19, 0.7, 8), dM("#B5B9C0"), 0, 0.55, 0));
+      add(dMesh(sph(0.15, 8), dM("#B5B9C0"), 0, 0.98, 0));
+      add(dMesh(box(0.12, 0.32, 0.12), dM("#B5B9C0"), -0.22, 0.65, 0, 0, 0, 0.5));
+      break;
+    }
+    case "windmill": {
+      add(dMesh(cyl(0.28, 0.34, 1.6, 8), dM("#F4EFE6"), 0, 0.8, 0));
+      add(dMesh(cone(0.32, 0.5, 8), dM("#D95B4A"), 0, 1.85, 0));
+      const hub = dMesh(sph(0.08, 6), dM("#5A5F6B"), 0, 1.55, 0.32);
+      add(hub);
+      const blades = new THREE.Group();
+      blades.position.set(0, 1.55, 0.32);
+      for (let i = 0; i < 4; i++) {
+        const blade = dMesh(box(0.1, 0.5, 0.03), dM("#F4EFE6"), 0, 0.28, 0);
+        blade.rotation.z = (i / 4) * Math.PI * 2;
+        blades.add(blade);
+      }
+      add(blades);
+      animated.push({ mesh: blades, kind: "spin", phase: Math.random() * 6 });
+      break;
+    }
+    case "gazebo": {
+      add(dMesh(box(0.9, 0.08, 0.9), dM("#D2A86E"), 0, 0.04, 0));
+      const postMat = dM("#B98B55");
+      for (const [px, pz] of [[-0.38, -0.38], [0.38, -0.38], [-0.38, 0.38], [0.38, 0.38]])
+        add(dMesh(box(0.08, 0.9, 0.08), postMat, px, 0.5, pz));
+      add(dMesh(cone(0.7, 0.5, 4), dM("#D95B4A"), 0, 1.2, 0, 0, Math.PI / 4, 0));
+      break;
+    }
+    case "treehouse": {
+      add(dMesh(cyl(0.2, 0.26, 1.6, 8), dM("#7A4E2A"), 0, 0.8, 0));
+      add(dMesh(cone(0.6, 0.7, 7), dM("#3F8C46"), 0.15, 1.9, 0.1));
+      add(dMesh(box(0.7, 0.08, 0.7), dM("#C99A5B"), -0.15, 1.35, -0.1));
+      add(dMesh(box(0.5, 0.4, 0.5), dM("#D2A86E"), -0.15, 1.6, -0.1));
+      add(dMesh(cone(0.42, 0.32, 4), dM("#D95B4A"), -0.15, 1.95, -0.1, 0, Math.PI / 4, 0));
+      break;
+    }
+    case "clocktower": {
+      add(dMesh(box(0.5, 1.8, 0.5), dM("#C9CDD4"), 0, 0.9, 0));
+      add(dMesh(box(0.36, 0.36, 0.06), dM("#F4EFE6"), 0, 1.5, 0.26));
+      add(dMesh(box(0.03, 0.14, 0.02), dM("#3A3A40"), 0, 1.54, 0.3));
+      add(dMesh(box(0.12, 0.03, 0.02), dM("#3A3A40"), 0.05, 1.48, 0.3));
+      add(dMesh(cone(0.4, 0.4, 4), dM("#8C6FC4"), 0, 2.0, 0, 0, Math.PI / 4, 0));
+      break;
+    }
     default: {
       add(dMesh(box(0.6, 0.6, 0.6), dM(BLOCKS[id]?.color || "#ccc"), 0, 0.3, 0));
     }
@@ -1032,6 +1267,11 @@ class GameWorld {
       else if (a.kind === "fountain") {
         const sc = 0.85 + Math.sin(this.clockT * 3 + a.phase) * 0.18;
         a.mesh.scale.set(1, sc, 1);
+      }
+      else if (a.kind === "spin") a.mesh.rotation.z += dt * 1.6;
+      else if (a.kind === "flicker") {
+        const s = 0.85 + Math.sin(this.clockT * 14 + a.phase) * 0.12 + Math.sin(this.clockT * 27 + a.phase) * 0.06;
+        a.mesh.scale.set(s, 0.9 + Math.sin(this.clockT * 9 + a.phase) * 0.15, s);
       }
     }
     this.renderer.render(this.scene, this.camera);
